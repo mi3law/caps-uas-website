@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAPS at UAS | Design 3 · Wildcard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* DESIGN 3 — WILDCARD: "NEO-BRUTALIST ZINE"
+       Loud colours, thick black outlines, hard shadows, tilted stickers.
+       Built around the CAPS motto: fall down, bounce back, break through. */
+    :root {
+      --yellow: #ffde3b;
+      --pink: #ff5fa2;
+      --blue: #3d40ff;
+      --lime: #b6f24a;
+      --orange: #ff7a1a;
+      --cream: #fff8e7;
+      --black: #111;
+      --bd: 3px solid var(--black);
+      --shadow: 6px 6px 0 var(--black);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body { font-family: "Space Grotesk", sans-serif; background: var(--cream); color: var(--black); line-height: 1.5; overflow-x: clip; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    .display { font-family: "Archivo Black", sans-serif; text-transform: uppercase; line-height: 0.92; letter-spacing: -0.01em; }
+    .mono { font-family: "Space Mono", monospace; text-transform: uppercase; font-size: 0.8rem; }
+    .box { border: var(--bd); box-shadow: var(--shadow); background: #fff; }
+
+    header { padding: 18px 0; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; background: var(--yellow); border: var(--bd); box-shadow: 4px 4px 0 var(--black); border-radius: 99px; }
+    .logo img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--black); background: #fff; }
+    .logo span { font-family: "Archivo Black", sans-serif; font-size: 1.2rem; }
+    nav { display: flex; gap: 10px; }
+    nav a { border: var(--bd); padding: 8px 16px; font-weight: 700; background: #fff; border-radius: 99px; transition: transform 0.12s, box-shadow 0.12s; }
+    nav a:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--black); background: var(--lime); }
+
+    /* Hero */
+    .hero { padding: 40px 0 70px; position: relative; }
+    .hero h1 { font-size: clamp(3.2rem, 11vw, 9.5rem); }
+    .hero h1 span { display: block; }
+    .hero h1 .l2 { color: var(--blue); -webkit-text-stroke: 0; padding-left: 8vw; }
+    .hero h1 .l3 { background: var(--pink); display: inline-block; padding: 0 14px; border: var(--bd); box-shadow: var(--shadow); transform: rotate(-2deg); margin-top: 10px; }
+    .hero-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 48px; align-items: end; }
+    .hero p { font-size: 1.25rem; font-weight: 500; max-width: 480px; }
+    .hero-btns { display: flex; gap: 14px; justify-content: end; flex-wrap: wrap; }
+    .btn { font-weight: 700; font-size: 1.05rem; padding: 14px 24px; border: var(--bd); box-shadow: var(--shadow); transition: transform 0.12s, box-shadow 0.12s; display: inline-block; }
+    .btn:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--black); }
+    .btn-y { background: var(--yellow); }
+    .btn-b { background: var(--blue); color: #fff; }
+
+    /* Stickers + the bouncing ball */
+    .sticker { position: absolute; border: var(--bd); border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: "Archivo Black", sans-serif; text-transform: uppercase; box-shadow: 4px 4px 0 var(--black); }
+    .s1 { width: 130px; height: 130px; background: var(--lime); top: 30px; right: 4%; transform: rotate(12deg); font-size: 0.95rem; line-height: 1.05; animation: spin 14s linear infinite; }
+    @keyframes spin { to { transform: rotate(372deg); } }
+    .ball { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: var(--orange); border: var(--bd); right: 22%; top: 0; animation: bounce 1.6s cubic-bezier(.5,0,.5,1) infinite; }
+    .ball::after { content: ""; position: absolute; inset: 10px 26px 10px 26px; border-left: 3px solid var(--black); border-right: 3px solid var(--black); border-radius: 50%; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-in; }
+      48% { transform: translateY(190px) scale(1, 1); }
+      55% { transform: translateY(196px) scale(1.25, 0.75); animation-timing-function: ease-out; }
+      62% { transform: translateY(186px) scale(0.95, 1.05); }
+    }
+
+    /* Marquee strip */
+    .strip { background: var(--black); color: var(--yellow); border-top: var(--bd); border-bottom: var(--bd); overflow: hidden; transform: rotate(-1.5deg); margin: 10px -20px; }
+    .strip div { display: flex; gap: 40px; white-space: nowrap; padding: 14px 0; animation: slide 22s linear infinite; width: max-content; }
+    .strip span { font-family: "Archivo Black", sans-serif; font-size: 1.6rem; text-transform: uppercase; }
+    .strip span:nth-child(even) { color: var(--pink); }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    section { padding: 90px 0; }
+    .title { font-size: clamp(2.4rem, 6vw, 4.5rem); margin-bottom: 40px; }
+    .title mark { background: var(--lime); padding: 0 8px; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .step { padding: 28px; }
+    .step:nth-child(1) { background: var(--pink); transform: rotate(-1.5deg); }
+    .step:nth-child(2) { background: var(--yellow); transform: rotate(1deg) translateY(20px); }
+    .step:nth-child(3) { background: var(--lime); transform: rotate(-0.5deg); }
+    .step .display { font-size: 2.6rem; margin: 6px 0 10px; }
+    .step p { font-weight: 500; }
+
+    /* Project stickers */
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .proj { transition: transform 0.2s; }
+    .proj:nth-child(3n+1) { transform: rotate(-2deg); }
+    .proj:nth-child(3n+2) { transform: rotate(1.5deg); }
+    .proj:nth-child(3n) { transform: rotate(-1deg); }
+    .proj:hover { transform: rotate(0) scale(1.03); z-index: 2; }
+    .proj img { border-bottom: var(--bd); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+    .proj div { padding: 18px 20px 22px; }
+    .proj .chip { display: inline-block; border: 2px solid var(--black); border-radius: 99px; padding: 2px 10px; background: var(--yellow); }
+    .proj h3 { font-family: "Archivo Black", sans-serif; font-size: 1.35rem; text-transform: uppercase; line-height: 1.05; margin: 10px 0 8px; }
+
+    /* Speakers as tickets */
+    .blue { background: var(--blue); color: #fff; border-top: var(--bd); border-bottom: var(--bd); }
+    .blue .title mark { color: var(--black); }
+    .tickets { display: grid; gap: 22px; }
+    .ticket { display: grid; grid-template-columns: 140px 1fr 160px; color: var(--black); background: var(--cream); border: var(--bd); box-shadow: 8px 8px 0 var(--black); }
+    .ticket .stub { background: var(--yellow); border-right: 3px dashed var(--black); display: grid; place-items: center; text-align: center; padding: 16px; }
+    .ticket .stub b { font-family: "Archivo Black", sans-serif; font-size: 3rem; line-height: 1; display: block; }
+    .ticket .body { padding: 20px 24px; }
+    .ticket h3 { font-family: "Archivo Black", sans-serif; text-transform: uppercase; font-size: 1.4rem; line-height: 1.1; margin: 6px 0; }
+    .ticket .avatar { display: grid; place-items: center; border-left: var(--bd); background: var(--pink); font-family: "Archivo Black", sans-serif; font-size: 2.6rem; }
+
+    /* Failure wall */
+    .notes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .note { padding: 24px 20px; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; font-weight: 700; font-size: 1.1rem; }
+    .note:nth-child(4n+1) { background: var(--yellow); transform: rotate(-3deg); }
+    .note:nth-child(4n+2) { background: var(--lime); transform: rotate(2deg); }
+    .note:nth-child(4n+3) { background: var(--pink); transform: rotate(-1deg); }
+    .note:nth-child(4n) { background: #fff; transform: rotate(3deg); }
+
+    footer { background: var(--black); color: var(--cream); padding: 60px 0 30px; }
+    footer .big { font-size: clamp(2.6rem, 9vw, 7rem); color: var(--yellow); margin-bottom: 30px; }
+    footer .row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 2px solid #333; padding-top: 20px; }
+    footer a { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      nav a:not(:last-child) { display: none; }
+      .hero-row, .steps, .projects, .notes { grid-template-columns: 1fr; }
+      .hero-btns { justify-content: start; }
+      .step:nth-child(2) { transform: rotate(1deg); }
+      .ticket { grid-template-columns: 96px 1fr; }
+      .ticket .avatar { display: none; }
+      .ticket .stub b { font-size: 2.2rem; }
+      .s1 { width: 96px; height: 96px; font-size: 0.7rem; top: -10px; }
+      .ball { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="#" class="logo"><img src="../../images/uas-logo.png" alt="UAS logo"><span>CAPS</span></a>
+      <nav><a href="#projects">Projects</a><a href="#speakers">Speakers</a><a href="#about">About</a></nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding-top:40px">
+    <div class="wrap" style="position:relative">
+      <div class="sticker s1">Est.<br>at UAS<br>Kuwait</div>
+      <div class="ball" aria-hidden="true"></div>
+      <h1 class="display"><span>Fall down.</span><span class="l2">Bounce back.</span><span class="l3">Break through.</span></h1>
+      <div class="hero-row">
+        <p>CAPS is where UAS students stop doing homework and start doing real work. Real clients. Real problems. Real mistakes. Real growth.</p>
+        <div class="hero-btns"><a href="#projects" class="btn btn-y">See the work →</a><a href="#about" class="btn btn-b">What is CAPS?</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true"><div id="strip"></div></div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2 class="display title">How it <mark>works</mark></h2>
+      <div class="steps">
+        <div class="step box"><span class="mono">Step 01</span><div class="display">Build</div><p>Websites, apps, research, businesses, gadgets. Pick a real problem and make something.</p></div>
+        <div class="step box"><span class="mono">Step 02</span><div class="display">Break</div><p>It won't work the first time. That's the point. Test it, break it, learn why.</p></div>
+        <div class="step box"><span class="mono">Step 03</span><div class="display">Bounce</div><p>Get feedback from pros, fix it and present it like you mean it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" style="padding-top:40px">
+    <div class="wrap">
+      <h2 class="display title">Stuff we <mark>made</mark></h2>
+      <div class="projects" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <section class="blue" id="speakers">
+    <div class="wrap">
+      <h2 class="display title">Who's <mark>coming</mark></h2>
+      <div class="tickets" id="tickets"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="display title">The <mark>failure</mark> wall</h2>
+      <div class="notes" id="notes"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="display big">Go break<br>something.</div>
+      <div class="row"><span>© <span id="yr"></span> CAPS × Universal American School</span><span>Part of the <a href="https://yourcapsnetwork.org/" target="_blank" rel="noopener">CAPS Network</a></span></div>
+    </div>
+  </footer>
+
+  <script src="../../js/projects-data.js"></script>
+  <script src="../../js/speakers-data.js"></script>
+  <script src="../design-helpers.js"></script>
+  <script>
+    const e = CAPS.esc;
+    const words = CAPS.fields.map((f) => f.name);
+    document.getElementById("strip").innerHTML = [...words, ...words, ...words, ...words].map((w) => `<span>${e(w)} ✺</span>`).join("");
+    CAPS.fill("projects-grid", CAPS.projects.slice(0, 6), (p) => `
+      <a class="proj box" href="#"><img src="../../${e(p.image)}" alt="">
+        <div><span class="chip mono">${e(p.category)}</span><h3>${e(p.title)}</h3><p>${e(p.summary)}</p></div></a>`);
+    CAPS.fill("tickets", CAPS.upcoming.slice(0, 3), (s) => `
+      <div class="ticket"><div class="stub"><div><b>${CAPS.day(s)}</b><span class="mono">${CAPS.month(s)}</span></div></div>
+        <div class="body"><span class="mono">${e(s.role)} @ ${e(s.company)}</span><h3>${e(s.topic)}</h3><p>with <b>${e(s.name)}</b>${s.location ? " · " + e(s.location) : ""}</p></div>
+        <div class="avatar">${CAPS.initials(s.name)}</div></div>`);
+    CAPS.fill("notes", CAPS.previous.filter((s) => s.takeaway).slice(0, 4), (s) => `
+      <div class="note box"><span>“${e(s.takeaway)}”</span><span class="mono">— ${e(s.name)}</span></div>`);
+    document.getElementById("yr").textContent = CAPS.year();
+  </script>
+</body>
+</html>

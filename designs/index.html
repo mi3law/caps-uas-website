@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAPS Design Options</title>
+  <style>
+    /* Comparison page: shows the four design directions side by side. */
+    :root { --bg: #f4f4f6; --card: #fff; --ink: #18181b; --muted: #63636e; --line: #e2e2e8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; padding: 48px 20px 64px; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -0.02em; }
+    .intro { color: var(--muted); max-width: 680px; margin: 10px 0 36px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.2s, transform 0.2s; }
+    .card:hover { box-shadow: 0 14px 40px rgba(0,0,0,0.1); transform: translateY(-3px); }
+    /* Live, scaled-down preview of each design */
+    .shot { position: relative; height: 300px; overflow: hidden; border-bottom: 1px solid var(--line); background: #fff; }
+    .shot iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 900px; border: 0; transform: scale(var(--s, 0.45)); transform-origin: 0 0; pointer-events: none; }
+    .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .num { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    h2 { font-size: 1.3rem; letter-spacing: -0.01em; }
+    .body p { color: var(--muted); font-size: 0.95rem; }
+    .swatches { display: flex; gap: 6px; }
+    .swatches i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); }
+    .meta { font-size: 0.82rem; color: var(--muted); }
+    .open { margin-top: auto; align-self: start; background: var(--ink); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+    .rec { display: inline-block; background: #fff4d6; color: #7a5600; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-left: 8px; vertical-align: middle; letter-spacing: 0.04em; }
+    .note { margin-top: 36px; color: var(--muted); font-size: 0.9rem; }
+    .note a { color: var(--ink); }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>CAPS website: four design directions</h1>
+    <p class="intro">Each option is a homepage mock-up built from the same placeholder data as the current site (<code>js/projects-data.js</code> and <code>js/speakers-data.js</code>). Click one to open it full size, and try resizing the window to see the phone layout.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="shot"><iframe src="1-minimal/index.html" title="Design 1 preview" loading="lazy" tabindex="-1"></iframe></div>
+        <div class="body">
+          <span class="num">Option 1</span>
+          <h2>Minimal (UAS style)</h2>
+          <p>Matches uas.edu.kw: white space, the school's royal blue, serif headings and square corners. Calm and clearly part of the school.</p>
+          <div class="swatches"><i style="background:#2e3192"></i><i style="background:#1a1a1a"></i><i style="background:#f6f6f8"></i><i style="background:#fff"></i></div>
+          <span class="meta">Fonts: Merriweather + Montserrat (same as uas.edu.kw)</span>
+          <a class="open" href="1-minimal/index.html">Open design →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><iframe src="2-professional/index.html" title="Design 2 preview" loading="lazy" tabindex="-1"></iframe></div>
+        <div class="body">
+          <span class="num">Option 2</span>
+          <h2>Professional</h2>
+          <p>Feels like a consulting firm or university programme. Navy and gold (the 50th anniversary colours), numbers up front, projects as case studies and a "Partner with us" section for businesses.</p>
+          <div class="swatches"><i style="background:#0b1f3a"></i><i style="background:#c79a3b"></i><i style="background:#5b6475"></i><i style="background:#f5f6f8"></i></div>
+          <span class="meta">Fonts: IBM Plex Sans + IBM Plex Mono</span>
+          <a class="open" href="2-professional/index.html">Open design →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><iframe src="3-wildcard/index.html" title="Design 3 preview" loading="lazy" tabindex="-1"></iframe></div>
+        <div class="body">
+          <span class="num">Option 3</span>
+          <h2>Wildcard: neo-brutalist zine</h2>
+          <p>Loud and student-made. Thick outlines, hard shadows, tilted stickers, a bouncing ball for "fall down, bounce back", speaker "tickets" and a failure wall of speaker lessons.</p>
+          <div class="swatches"><i style="background:#ffde3b"></i><i style="background:#ff5fa2"></i><i style="background:#3d40ff"></i><i style="background:#b6f24a"></i><i style="background:#111"></i></div>
+          <span class="meta">Fonts: Archivo Black + Space Grotesk + Space Mono</span>
+          <a class="open" href="3-wildcard/index.html">Open design →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><iframe src="4-editorial/index.html" title="Design 4 preview" loading="lazy" tabindex="-1"></iframe></div>
+        <div class="body">
+          <span class="num">Option 4 <span class="rec">Recommended to explore</span></span>
+          <h2>Editorial: "The CAPS Journal"</h2>
+          <p>The site reads like a student magazine. Each project is a story, each speaker an interview, and each school year can be a new "issue". It suits CAPS's real content, which is mostly stories of process, failure and growth.</p>
+          <div class="swatches"><i style="background:#f5f1e8"></i><i style="background:#1c1a17"></i><i style="background:#2e3192"></i><i style="background:#d9d2c3"></i></div>
+          <span class="meta">Fonts: Fraunces + Inter</span>
+          <a class="open" href="4-editorial/index.html">Open design →</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="note">The current site is still at <a href="../index.html">../index.html</a>. These mock-ups only cover the homepage; the chosen direction would then be carried over to the Projects, Speakers and About pages.</p>
+  </div>
+  <script>
+    // Scale each live preview to fit its card width
+    function fit() {
+      document.querySelectorAll(".shot").forEach((s) => s.style.setProperty("--s", s.clientWidth / 1280));
+    }
+    addEventListener("resize", fit);
+    fit();
+  </script>
+</body>
+</html>

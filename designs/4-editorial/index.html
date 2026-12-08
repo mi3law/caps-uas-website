@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAPS at UAS | Design 4 · Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* DESIGN 4 — EDITORIAL: "THE CAPS JOURNAL"
+       Reads like a student magazine. Every project is a story, every
+       speaker an interview. Each school year can be a new "issue". */
+    :root {
+      --paper: #f5f1e8;
+      --ink: #1c1a17;
+      --muted: #6b655b;
+      --rule: #1c1a17;
+      --soft-rule: #d9d2c3;
+      --accent: #2e3192;   /* UAS royal blue as the single accent */
+      --max: 1240px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+    .serif { font-family: "Fraunces", serif; }
+    .label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+    .accent { color: var(--accent); }
+
+    /* Masthead */
+    .meta { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 12px 0; gap: 16px; }
+    .masthead { text-align: center; padding: 28px 0 18px; border-bottom: 4px double var(--rule); }
+    .masthead h1 { font-family: "Fraunces", serif; font-weight: 800; font-size: clamp(3rem, 10vw, 7.5rem); line-height: 0.95; letter-spacing: -0.03em; }
+    .masthead h1 em { font-weight: 400; }
+    .masthead p { color: var(--muted); font-family: "Fraunces", serif; font-style: italic; margin-top: 8px; font-size: 1.05rem; }
+    nav { display: flex; justify-content: center; gap: 36px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    nav a:hover { color: var(--accent); }
+
+    /* Cover story */
+    .cover { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; padding: 44px 0; border-bottom: 1px solid var(--rule); }
+    .cover img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .cover figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+    .cover h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.05; letter-spacing: -0.02em; margin: 14px 0 18px; }
+    .dek { font-family: "Fraunces", serif; font-size: 1.25rem; line-height: 1.45; color: #3b3832; margin-bottom: 20px; }
+    .byline { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--soft-rule); padding-top: 12px; }
+    .dropcap::first-letter { font-family: "Fraunces", serif; font-weight: 800; float: left; font-size: 4.2rem; line-height: 0.8; padding: 6px 10px 0 0; color: var(--accent); }
+    .read { display: inline-block; margin-top: 18px; font-weight: 600; border-bottom: 2px solid var(--accent); }
+
+    /* Story grid */
+    .sec { padding: 44px 0; border-bottom: 1px solid var(--rule); }
+    .sec-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 26px; gap: 16px; }
+    .sec-title h3 { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.9rem; letter-spacing: -0.01em; }
+    .stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px; }
+    .story { position: relative; }
+    .story + .story::before { content: ""; position: absolute; left: -26px; top: 0; bottom: 0; border-left: 1px solid var(--soft-rule); }
+    .story img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; margin-bottom: 14px; filter: grayscale(0.15); }
+    .story h4 { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.35rem; line-height: 1.15; margin: 8px 0; }
+    .story p { color: #3b3832; font-size: 0.93rem; }
+    .story small { display: block; margin-top: 10px; color: var(--muted); font-size: 0.8rem; }
+
+    /* Interview + numbers */
+    .split { display: grid; grid-template-columns: 2fr 1fr; gap: 44px; }
+    .interview { border-left: 4px solid var(--accent); padding-left: 28px; }
+    .interview blockquote { font-family: "Fraunces", serif; font-size: clamp(1.6rem, 3.2vw, 2.5rem); line-height: 1.2; letter-spacing: -0.01em; margin: 12px 0 18px; }
+    .interview cite { font-style: normal; font-size: 0.9rem; color: var(--muted); }
+    .numbers { border-top: 4px double var(--rule); padding-top: 14px; }
+    .num { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--soft-rule); }
+    .num b { font-family: "Fraunces", serif; font-size: 2.2rem; font-weight: 600; }
+
+    /* Calendar */
+    .cal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); }
+    .ev { padding: 22px 24px 22px 0; border-right: 1px solid var(--soft-rule); }
+    .ev + .ev { padding-left: 24px; }
+    .ev:last-child { border-right: 0; }
+    .ev .serif { font-size: 3rem; font-weight: 800; line-height: 1; }
+    .ev h4 { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.2rem; margin: 10px 0 4px; line-height: 1.2; }
+    .ev p { color: var(--muted); font-size: 0.88rem; }
+
+    /* Index of sections */
+    .index { columns: 2; column-gap: 44px; }
+    .index a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px dotted var(--muted); break-inside: avoid; font-family: "Fraunces", serif; font-size: 1.2rem; }
+    .index a:hover { color: var(--accent); }
+    .index span { font-family: "Inter", sans-serif; font-size: 0.85rem; color: var(--muted); }
+
+    footer { padding: 36px 0 48px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+    footer img { width: 44px; filter: grayscale(1); opacity: 0.8; }
+    footer a { text-decoration: underline; }
+
+    @media (max-width: 880px) {
+      .cover, .split, .stories, .cal { grid-template-columns: 1fr; }
+      .stories { gap: 0; }
+      .story { padding: 18px 0; border-top: 1px solid var(--soft-rule); }
+      .story + .story::before { display: none; }
+      .ev, .ev + .ev { padding: 18px 0; border-right: 0; border-bottom: 1px solid var(--soft-rule); }
+      .index { columns: 1; }
+      nav { gap: 18px; font-size: 0.9rem; }
+      .meta span:nth-child(2) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="meta label"><span>Universal American School · Kuwait</span><span id="issue">Issue 02</span><span id="today"></span></div>
+    <header class="masthead">
+      <h1>The CAPS <em>Journal</em></h1>
+      <p>Stories of real projects, real people and real growth.</p>
+    </header>
+    <nav class="label"><a href="#cover">Cover story</a><a href="#stories">Projects</a><a href="#people">Speakers</a><a href="#index">Index</a><a href="#">About</a></nav>
+
+    <article class="cover" id="cover"></article>
+
+    <section class="sec" id="stories">
+      <div class="sec-title"><h3>More from this issue</h3><a class="label accent" href="#">All projects →</a></div>
+      <div class="stories" id="story-grid"></div>
+    </section>
+
+    <section class="sec" id="people">
+      <div class="split">
+        <div class="interview" id="interview"></div>
+        <div class="numbers">
+          <span class="label">By the numbers</span>
+          <div class="num"><span>Projects in the archive</span><b id="n-projects"></b></div>
+          <div class="num"><span>Guest speakers</span><b id="n-speakers"></b></div>
+          <div class="num"><span>Pathways</span><b id="n-fields"></b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-title"><h3>On the calendar</h3><a class="label accent" href="#">All speakers →</a></div>
+      <div class="cal" id="cal"></div>
+    </section>
+
+    <section class="sec" id="index">
+      <div class="sec-title"><h3>Index</h3></div>
+      <div class="index" id="index-list"></div>
+    </section>
+
+    <footer>
+      <span>© <span id="yr"></span> CAPS at Universal American School · Part of the <a href="https://yourcapsnetwork.org/" target="_blank" rel="noopener">CAPS Network</a></span>
+      <img src="../../images/uas-logo.png" alt="UAS logo">
+    </footer>
+  </div>
+
+  <script src="../../js/projects-data.js"></script>
+  <script src="../../js/speakers-data.js"></script>
+  <script src="../design-helpers.js"></script>
+  <script>
+    const e = CAPS.esc;
+    document.getElementById("today").textContent = new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    const [lead, ...rest] = CAPS.featured;
+    if (lead) document.getElementById("cover").innerHTML = `
+      <figure><img src="../../${e(lead.image)}" alt=""><figcaption>${e(lead.title)}, ${e(lead.date)}.</figcaption></figure>
+      <div><span class="label accent">Cover story · ${e(lead.category)}</span><h2>${e(lead.title)}</h2>
+        <p class="dek">${e(lead.summary)}</p><p class="dropcap">${e(lead.description)}</p>
+        <a class="read" href="#">Read the full story</a><p class="byline" style="margin-top:22px">By ${e(lead.team)}</p></div>`;
+    const more = [...rest, ...CAPS.projects.filter((p) => !p.featured)].slice(0, 3);
+    CAPS.fill("story-grid", more, (p) => `
+      <a class="story" href="#"><img src="../../${e(p.image)}" alt=""><span class="label accent">${e(p.category)}</span>
+        <h4>${e(p.title)}</h4><p>${e(p.summary)}</p><small>${e(p.team)} · ${e(p.date)}</small></a>`);
+    const q = CAPS.previous.find((s) => s.takeaway);
+    if (q) document.getElementById("interview").innerHTML = `<span class="label accent">In conversation</span>
+      <blockquote>“${e(q.takeaway)}”</blockquote><cite><b>${e(q.name)}</b>, ${e(q.role)} at ${e(q.company)}, on “${e(q.topic)}”</cite>`;
+    document.getElementById("n-projects").textContent = CAPS.projects.length;
+    document.getElementById("n-speakers").textContent = CAPS.upcoming.length + CAPS.previous.length;
+    document.getElementById("n-fields").textContent = CAPS.fields.length;
+    CAPS.fill("cal", CAPS.upcoming.slice(0, 3), (s) => `
+      <div class="ev"><span class="label">${CAPS.month(s)}</span><div class="serif">${CAPS.day(s)}</div>
+        <h4>${e(s.topic)}</h4><p>${e(s.name)}, ${e(s.role)}${s.location ? " · " + e(s.location) : ""}</p></div>`);
+    CAPS.fill("index-list", CAPS.fields, (f) => {
+      const n = CAPS.projects.filter((p) => p.category === f.name).length;
+      return `<a href="#">${e(f.name)} <span>${n} ${n === 1 ? "story" : "stories"}</span></a>`;
+    });
+    document.getElementById("yr").textContent = CAPS.year();
+  </script>
+</body>
+</html>
