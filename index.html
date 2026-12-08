@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAPS at UAS | Home</title>
+  <meta name="description" content="CAPS at Universal American School: real projects, real skills, real growth.">
+
+  <!-- Font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Our stylesheet (colours, layout and animations) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container nav">
+      <!-- Official UAS logo (top left) -->
+      <a href="index.html" class="logo">
+        <img src="images/uas-logo.png" alt="Universal American School logo" class="logo-img">
+        CAPS <span>UAS</span>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="speakers.html">Speakers</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <!-- UAS 50th anniversary badge (top right) -->
+      <img src="images/uas-50th.png" alt="UAS 50 years of academic excellence" class="anniversary-badge">
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO: the big banner at the top =====
+         data-anim / data-split make things animate (see the end of style.css)
+         data-speed makes a circle float when you scroll -->
+    <section class="hero">
+      <div class="shape shape-1" data-speed="0.25"></div>
+      <div class="shape shape-2" data-speed="0.45"></div>
+      <div class="shape shape-3" data-speed="0.15"></div>
+
+      <div class="container">
+        <span class="eyebrow" data-anim="down">Universal American School · Kuwait</span>
+        <h1 data-split>Real projects. Real skills. <span class="highlight">Real growth.</span></h1>
+
+        <!-- TODO(student): replace this paragraph with your own introduction to CAPS at UAS -->
+        <p data-anim="up" style="--delay: 0.6s">
+          CAPS (Center for Advanced Professional Studies) lets UAS students step out of the
+          classroom, work on real-world projects, learn from guest speakers and grow through every challenge.
+        </p>
+
+        <div class="hero-buttons" data-anim="up" style="--delay: 0.8s">
+          <a href="projects.html" class="btn btn-primary">See student projects</a>
+          <a href="about.html" class="btn btn-outline">Learn about CAPS</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATS STRIP (numbers count up when you scroll to them) ===== -->
+    <div class="container">
+      <div class="stats" data-stagger>
+        <div class="stat" data-anim="pop"><strong data-count="25" data-suffix="+">25+</strong><span>Student projects</span></div>
+        <div class="stat" data-anim="pop"><strong data-count="2">2</strong><span>Years running</span></div>
+        <div class="stat" data-anim="pop"><strong data-count="100" data-suffix="%">100%</strong><span>Hands-on learning</span></div>
+      </div>
+    </div>
+
+    <!-- ===== MOVING STRIP OF FIELDS (the list is written twice so it loops smoothly) ===== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Websites</span><span>Apps</span><span>Business</span><span>Research</span><span>Engineering</span>
+        <span>Websites</span><span>Apps</span><span>Business</span><span>Research</span><span>Engineering</span>
+      </div>
+    </div>
+
+    <!-- ===== WHAT MAKES CAPS DIFFERENT ===== -->
+    <section>
+      <div class="container">
+        <span class="eyebrow" data-anim="up">Why CAPS</span>
+        <h2 class="section-title" data-split>Learning that feels like a real job</h2>
+        <p class="section-subtitle" data-anim="up">
+          Instead of tests and worksheets, CAPS students solve real problems, work in teams
+          and present their work like professionals.
+        </p>
+
+        <div class="features" data-stagger>
+          <div class="feature" data-anim="up">
+            <div class="feature-icon">🚀</div>
+            <h3>Real-world projects</h3>
+            <p>Students build websites, apps, research and business ideas that tackle real problems.</p>
+          </div>
+          <div class="feature" data-anim="up">
+            <div class="feature-icon">🎤</div>
+            <h3>Guest speakers</h3>
+            <p>Professionals visit to share their experience, career advice and honest feedback.</p>
+          </div>
+          <div class="feature" data-anim="up">
+            <div class="feature-icon">🔁</div>
+            <h3>Learning through failure</h3>
+            <p>Mistakes are part of the process. Students learn to fall, reflect and bounce back stronger.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED PROJECTS =====
+         The tiles are filled in automatically from js/projects-data.js
+         (only projects with featured: true show up here). -->
+    <section class="featured-band">
+      <div class="container">
+        <div class="featured-head">
+          <div>
+            <span class="eyebrow" data-anim="up">Student work</span>
+            <h2 class="section-title" data-split>Featured projects</h2>
+            <p class="section-subtitle" data-anim="up">A few highlights from CAPS students. Click a project to see more.</p>
+          </div>
+          <a href="projects.html" class="btn btn-primary" data-anim="right">View all projects →</a>
+        </div>
+
+        <div class="bento" id="featured-projects"></div>
+      </div>
+    </section>
+
+    <!-- ===== CALL TO ACTION ===== -->
+    <section>
+      <div class="container">
+        <div class="cta" data-anim="zoom">
+          <h2>Fall down. Bounce back. Break through.</h2>
+          <p>Find out what makes CAPS at UAS different.</p>
+          <a href="about.html" class="btn btn-dark">Our approach →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pop-up that shows full project details -->
+  <dialog class="project-dialog" id="project-dialog"></dialog>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span>© <span id="year"></span> CAPS at Universal American School</span>
+        <!-- Link to the official CAPS Network website (opens in a new tab) -->
+        <p class="network-link">Part of the <a href="https://yourcapsnetwork.org/" target="_blank" rel="noopener">CAPS Network ↗</a></p>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Scripts: the project list first, then the code that uses it -->
+  <script src="js/projects-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

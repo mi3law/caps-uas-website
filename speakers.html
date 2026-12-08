@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAPS at UAS | Guest Speakers</title>
+  <meta name="description" content="Upcoming and previous guest speakers at CAPS UAS.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <header class="site-header">
+    <div class="container nav">
+      <!-- Official UAS logo (top left) -->
+      <a href="index.html" class="logo">
+        <img src="images/uas-logo.png" alt="Universal American School logo" class="logo-img">
+        CAPS <span>UAS</span>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="speakers.html" class="active">Speakers</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <!-- UAS 50th anniversary badge (top right) -->
+      <img src="images/uas-50th.png" alt="UAS 50 years of academic excellence" class="anniversary-badge">
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== PAGE BANNER ===== -->
+    <section class="hero page-hero">
+      <div class="shape shape-1" data-speed="0.25"></div>
+      <div class="shape shape-2" data-speed="0.4"></div>
+
+      <div class="container">
+        <span class="eyebrow" data-anim="down">Guest speakers</span>
+        <h1 data-split>Learn from people who've <span class="highlight">done it</span></h1>
+        <p data-anim="up" style="--delay: 0.5s">
+          Professionals from different fields visit CAPS to share their stories, their
+          mistakes and the advice they wish they'd heard at our age.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== UPCOMING SPEAKERS =====
+         Filled in automatically from js/speakers-data.js -->
+    <section>
+      <div class="container">
+        <span class="eyebrow" data-anim="up">Coming soon</span>
+        <h2 class="section-title" data-split>Upcoming speakers</h2>
+        <p class="section-subtitle" data-anim="up">Mark your calendar. Here's who is visiting next.</p>
+
+        <div id="upcoming-speakers"></div>
+      </div>
+    </section>
+
+    <!-- ===== PREVIOUS SPEAKERS =====
+         Filled in automatically from js/speakers-data.js -->
+    <section class="alt-bg">
+      <div class="container">
+        <span class="eyebrow" data-anim="up">Past visits</span>
+        <h2 class="section-title" data-split>Previous speakers</h2>
+        <p class="section-subtitle" data-anim="up">The people who have shared their experience with CAPS students, and what we learned from them.</p>
+
+        <div class="speaker-grid" id="previous-speakers"></div>
+      </div>
+    </section>
+
+    <!-- ===== CALL TO ACTION ===== -->
+    <section>
+      <div class="container">
+        <div class="cta" data-anim="zoom">
+          <h2>See what students build with these lessons</h2>
+          <p>Browse CAPS projects from every field.</p>
+          <a href="projects.html" class="btn btn-dark">View projects →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span>© <span id="year"></span> CAPS at Universal American School</span>
+        <!-- Link to the official CAPS Network website (opens in a new tab) -->
+        <p class="network-link">Part of the <a href="https://yourcapsnetwork.org/" target="_blank" rel="noopener">CAPS Network ↗</a></p>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Scripts: the speaker list first, then the code that uses it -->
+  <script src="js/speakers-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

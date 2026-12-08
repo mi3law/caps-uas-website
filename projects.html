@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAPS at UAS | Projects</title>
+  <meta name="description" content="Projects built by current and past CAPS students at UAS.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <header class="site-header">
+    <div class="container nav">
+      <!-- Official UAS logo (top left) -->
+      <a href="index.html" class="logo">
+        <img src="images/uas-logo.png" alt="Universal American School logo" class="logo-img">
+        CAPS <span>UAS</span>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="speakers.html">Speakers</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <!-- UAS 50th anniversary badge (top right) -->
+      <img src="images/uas-50th.png" alt="UAS 50 years of academic excellence" class="anniversary-badge">
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== PAGE BANNER ===== -->
+    <section class="hero page-hero">
+      <div class="shape shape-1" data-speed="0.25"></div>
+      <div class="shape shape-2" data-speed="0.4"></div>
+
+      <div class="container">
+        <span class="eyebrow" data-anim="down">Project showcase</span>
+        <h1 data-split>What our students have <span class="highlight">built</span></h1>
+        <p data-anim="up" style="--delay: 0.5s">
+          Explore projects from current and past CAPS students, sorted by field.
+          Click <strong>Details</strong> to see more.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== FIELD BUTTONS (stick to the top while you scroll) =====
+         Created automatically from the fields list in js/projects-data.js -->
+    <nav class="field-nav" aria-label="Project fields">
+      <div class="container" id="field-nav"></div>
+    </nav>
+
+    <!-- ===== ONE SECTION PER FIELD =====
+         Created automatically from js/projects-data.js -->
+    <div id="field-sections"></div>
+  </main>
+
+  <!-- Pop-up that shows full project details -->
+  <dialog class="project-dialog" id="project-dialog"></dialog>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span>© <span id="year"></span> CAPS at Universal American School</span>
+        <!-- Link to the official CAPS Network website (opens in a new tab) -->
+        <p class="network-link">Part of the <a href="https://yourcapsnetwork.org/" target="_blank" rel="noopener">CAPS Network ↗</a></p>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/projects-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
